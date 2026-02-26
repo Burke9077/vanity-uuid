@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vanity UUID Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Vanity UUID<span class="accent">v4</span> Generator</h1>
+      <p class="tagline">Embed words &amp; phrases into valid UUIDv4 strings</p>
+    </header>
+
+    <section class="input-section">
+      <div class="input-group">
+        <label for="vanity-input">Enter your vanity string</label>
+        <div class="input-row">
+          <input
+            type="text"
+            id="vanity-input"
+            placeholder="e.g. DEADBEEF, coffee, facade..."
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="40"
+          >
+          <button id="generate-btn">Generate</button>
+        </div>
+        <p class="input-hint">
+          Letters A-F are native hex. Others get l33t-coded: G→6, O→0, S→5, T→7, I→1, Z→2, etc.
+        </p>
+      </div>
+    </section>
+
+    <section id="conversion-info" class="conversion-info hidden">
+      <h2>Hex Conversion</h2>
+      <div class="conversion-display">
+        <div class="conversion-row">
+          <span class="label">Input:</span>
+          <span id="conv-input" class="mono"></span>
+        </div>
+        <div class="conversion-row">
+          <span class="label">Hex:</span>
+          <span id="conv-hex" class="mono"></span>
+        </div>
+        <div class="conversion-row">
+          <span class="label">Mapping:</span>
+          <span id="conv-map" class="mono small"></span>
+        </div>
+        <div class="conversion-row">
+          <span class="label">Confidence:</span>
+          <span id="conv-confidence"></span>
+        </div>
+      </div>
+      <div id="conv-warnings" class="warnings hidden"></div>
+    </section>
+
+    <section id="results-section" class="results-section hidden">
+      <h2>Results</h2>
+      <p id="results-summary" class="results-summary"></p>
+      <div id="results-list" class="results-list"></div>
+    </section>
+
+    <section class="examples-section">
+      <h2>Try these</h2>
+      <div class="example-chips">
+        <button class="chip" data-input="DEADBEEF">DEADBEEF</button>
+        <button class="chip" data-input="coffee">coffee</button>
+        <button class="chip" data-input="FACADE">FACADE</button>
+        <button class="chip" data-input="BADDAD">BADDAD</button>
+        <button class="chip" data-input="doggie">doggie</button>
+        <button class="chip" data-input="zombie">zombie</button>
+        <button class="chip" data-input="C0FFEE">C0FFEE</button>
+        <button class="chip" data-input="DECADE">DECADE</button>
+        <button class="chip" data-input="DEFACE">DEFACE</button>
+        <button class="chip" data-input="ghost">ghost</button>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <h2>How it works</h2>
+      <div class="about-content">
+        <p>
+          A UUIDv4 has 32 hex digits (<code>0-9, a-f</code>) with only 2 constrained
+          positions: position 13 must be <code>4</code> (version) and position 17
+          must be <code>8/9/a/b</code> (variant). That leaves <strong>30 free positions</strong>
+          for your vanity text.
+        </p>
+        <p>
+          Instead of brute-forcing millions of random UUIDs, this tool <strong>directly
+          places</strong> your text at the optimal position in the UUID, working around
+          the version and variant constraints. Results are instant.
+        </p>
+        <p>
+          Non-hex letters get l33t-coded: <code>G→6</code>, <code>O→0</code>,
+          <code>S→5</code>, <code>T→7</code>, <code>I→1</code>, <code>Z→2</code>,
+          and more. Letters without a single-char mapping use multi-char substitutions
+          (e.g. <code>M→AA</code>, <code>N→AB</code>).
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <p>All generated UUIDs are valid RFC 4122 version 4.</p>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

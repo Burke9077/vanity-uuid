@@ -1,0 +1,18 @@
+{
+  "name": "vanity-uuid",
+  "version": "1.0.0",
+  "description": "Generate vanity UUIDv4 strings with custom words and phrases embedded in valid UUIDs",
+  "main": "src/core/index.js",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "keywords": ["uuid", "vanity", "generator", "uuidv4"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "vitest": "^4.0.18"
+  }
+}
